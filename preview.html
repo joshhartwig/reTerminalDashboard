@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="600">
+<title>Homelab · Storage and media</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eee;color:#111;font:1.7em Arial,Helvetica,sans-serif}
+main{width:min(100vw,133.3333vh);aspect-ratio:4/3;background:white;margin:auto;container-type:inline-size}
+article{padding:3cqw 3.4cqw;font-size:1.7cqw}
+header,.line,.band{display:flex;align-items:center;justify-content:space-between;gap:1cqw}
+header{border-bottom:.32cqw solid #111;padding-bottom:1.5cqw}
+h1,h2,p{margin:0}
+h1{display:flex;align-items:center;gap:1.1cqw;font-size:4cqw;letter-spacing:-.18cqw}
+svg{width:3.7cqw;height:3.7cqw}
+time{font-size:1.77cqw;font-weight:600;letter-spacing:-.04cqw;white-space:pre}
+b{padding:.38cqw .75cqw;background:#111;color:white;font-size:1.18cqw;letter-spacing:.1cqw;margin-right:1.2cqw}
+.band{text-transform:uppercase;letter-spacing:.16cqw;font-size:1.29cqw;font-weight:bold;padding:1.6cqw 0 1.25cqw}
+.band span{color:#444;letter-spacing:.08cqw}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3cqw}
+.volumes{height:11.4cqw}
+.volume{min-width:0}
+.line strong,.entry strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.line strong{font: bold 1.77cqw monospace}
+.line span{font-size:1.45cqw;flex-shrink:0;font-weight:bold}
+.track{height:1.1cqw;margin:.8cqw 0;border:.13cqw solid #111}
+.fill{background:#111;height:100%}
+.capacity{display:flex;align-items:baseline;gap:.58cqw;font-size:1.37cqw;color:#333}
+.capacity strong{font-size:2.3cqw;color:#111;letter-spacing:-.09cqw}
+.feeds{border-top:.23cqw solid #111;padding-top:1.75cqw}
+h2{font-size:2.9cqw;letter-spacing:-.1cqw}
+p{font-size:1.55cqw;color:#333;margin:.33cqw 0 1.3cqw}
+.entry{height:7.02cqw;border-top:.1cqw solid #999;padding:1.17cqw 0 0}
+.entry strong{display:block;font-size:1.98cqw;letter-spacing:-.055cqw}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:1.36cqw;color:#333;margin-top:.56cqw;gap:.4cqw;white-space:nowrap}
+.meta span:first-child{font-weight:bold;overflow:hidden;text-overflow:ellipsis}
+.warn{font-weight:bold;border-left:.45cqw solid #111;padding-left:.85cqw;align-self:start}
+</style>
+</head>
+<body>
+<main><article>
+<header><h1><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true">
+<rect x="3" y="5" width="42" height="16" rx="3"/><rect x="3" y="27" width="42" height="16" rx="3"/>
+<path d="M10 13h5m4 0h4M10 35h5m4 0h4M34 13h4m-4 22h4"/></svg>Homelab</h1>
+<div><b>SAMPLE DATA</b><time>Sun, Dec 20  ·  3:50 PM CST</time></div></header>
+<div class="band">Storage<span>Via Radarr · Most used first</span></div>
+<div class="grid volumes">
+
+<div class="volume">
+<div class="line"><strong>/movies</strong><span>80% used</span></div>
+<div class="track"><div class="fill" style="width:80%"></div></div>
+<div class="capacity"><strong>3.2 TiB</strong> free of 16.0 TiB</div>
+</div><div class="volume">
+<div class="line"><strong>/tv</strong><span>60% used</span></div>
+<div class="track"><div class="fill" style="width:60%"></div></div>
+<div class="capacity"><strong>4.8 TiB</strong> free of 12.0 TiB</div>
+</div><div class="volume">
+<div class="line"><strong>/downloads</strong><span>33% used</span></div>
+<div class="track"><div class="fill" style="width:33%"></div></div>
+<div class="capacity"><strong>685 GiB</strong> free of 1.0 TiB</div>
+</div></div>
+<div class="grid feeds">
+<section><h2>Plex</h2><p>Recently added movies</p>
+
+<div class="entry"><strong>Dune: Part Two</strong><div class="meta"><span>2024</span><span>Dec 20 · 3:32 PM</span></div></div><div class="entry"><strong>The Wild Robot</strong><div class="meta"><span>2024</span><span>Dec 20 · 2:48 PM</span></div></div><div class="entry"><strong>The Martian</strong><div class="meta"><span>2015</span><span>Dec 20 · 12:55 PM</span></div></div><div class="entry"><strong>Arrival</strong><div class="meta"><span>2016</span><span>Dec 20 · 7:05 AM</span></div></div><div class="entry"><strong>Ford v Ferrari</strong><div class="meta"><span>2019</span><span>Dec 19 · 4:00 PM</span></div></div>
+</section><section><h2>Radarr</h2><p>Movie imports</p>
+
+<div class="entry"><strong>The Wild Robot</strong><div class="meta"><span>WEB 1080p</span><span>Dec 20 · 2:45 PM</span></div></div><div class="entry"><strong>Dune: Part Two</strong><div class="meta"><span>BluRay 2160p</span><span>Dec 20 · 2:43 PM</span></div></div><div class="entry"><strong>The Martian</strong><div class="meta"><span>BluRay 1080p</span><span>Dec 20 · 12:48 PM</span></div></div><div class="entry"><strong>Arrival</strong><div class="meta"><span>WEB 2160p</span><span>Dec 20 · 6:58 AM</span></div></div><div class="entry"><strong>Ford v Ferrari</strong><div class="meta"><span>WEB 1080p</span><span>Dec 19 · 3:53 PM</span></div></div>
+</section><section><h2>Sonarr</h2><p>Episode imports</p>
+
+<div class="entry"><strong>Severance</strong><div class="meta"><span>S02E04</span><span>Dec 20 · 3:18 PM</span></div></div><div class="entry"><strong>Silo</strong><div class="meta"><span>S02E03</span><span>Dec 20 · 2:34 PM</span></div></div><div class="entry"><strong>The Bear</strong><div class="meta"><span>S03E01</span><span>Dec 20 · 12:41 PM</span></div></div><div class="entry"><strong>Andor</strong><div class="meta"><span>S01E08</span><span>Dec 20 · 6:51 AM</span></div></div><div class="entry"><strong>Slow Horses</strong><div class="meta"><span>S04E02</span><span>Dec 19 · 3:46 PM</span></div></div>
+</section>
+</div>
+</article></main>
+</body></html>

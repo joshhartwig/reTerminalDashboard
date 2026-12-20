@@ -1,0 +1,19 @@
+services:
+  dashboard:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    ports:
+      - "${BIND_IP:-127.0.0.1}:8080:8080"
+    environment:
+      MODE: ${MODE:-demo}
+      TZ: ${TZ:-America/Chicago}
+      PLEX_URL: ${PLEX_URL:-}
+      PLEX_TOKEN: ${PLEX_TOKEN:-}
+      PLEX_SECTION: ${PLEX_SECTION:-}
+      RADARR_URL: ${RADARR_URL:-}
+      RADARR_KEY: ${RADARR_KEY:-}
+      SONARR_URL: ${SONARR_URL:-}
+      SONARR_KEY: ${SONARR_KEY:-}
+      DISK_SOURCE: ${DISK_SOURCE:-}
+      DISK_PATHS: ${DISK_PATHS:-}
