@@ -24,13 +24,40 @@ The default port binding is local to the host. Only run the copy command on firs
 
 Edit .env on the server and change MODE to live. Replace the example hostnames and ports with actual internal addresses reachable from the container. Include a reverse proxy path prefix if needed. Use trusted HTTPS URLs when available. The client rejects redirects. Keep tokens in .env and out of URLs, screenshots and version control. Docker administrators can inspect container environment variables.
 
-1. Set RADARR_URL and RADARR_KEY first. Look in Radarr under Settings → General → Security. Set DISK_SOURCE=RADARR. Run `docker compose up -d` after each configuration change. Compare the movies with Activity → History and the paths with System → Status. Other columns can remain unconfigured.
-2. Add SONARR_URL and SONARR_KEY from Sonarr's General settings. Confirm a recent episode number. Switch DISK_SOURCE to SONARR if it sees more useful mounts.
-3. Set PLEX_URL and PLEX_TOKEN. See [Plex's token guide](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/). Leave PLEX_SECTION blank for the first movie library or supply a numeric movie section ID. Check the list against Recently Added in that library.
+1. Set PLEX_URL and PLEX_TOKEN. See [Plex's token guide](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/). The Movies and TV columns use the first movie and TV library. Set PLEX_SECTION or PLEX_TV_SECTION to a numeric section ID to choose another. Compare the lists with Recently Added in Plex. TV episodes are grouped by show, so a season pack shows as one row such as "S02E01 + 9 more".
+2. Set RADARR_URL and RADARR_KEY for the storage row. Find the key in Radarr under Settings → General → Security. It queries /api/v3/diskspace and shows up to three paths with the highest percentage used. Set DISK_SOURCE=SONARR with SONARR_URL and SONARR_KEY if Sonarr sees more useful mounts. Optionally set DISK_PATHS to exact comma-separated paths, such as /movies,/downloads. Shared volumes may appear under multiple paths. Do not add their capacities together.
+3. Services are read from Docker. See below.
+4. Markets work without credentials. See below.
 
-The dashboard uses GET requests. Plex sorts by the date added to the library. Radarr and Sonarr show download imports, including upgrades. A grab, failure or queued item is excluded. Plex scans and imports can happen at different times. Long titles are truncated to one line.
+Run `docker compose up -d` after each configuration change. The dashboard uses GET requests only. Each source fails independently, with its message shown in place of its content. Long titles are truncated to one line.
 
-The storage row queries /api/v3/diskspace on one service. It shows up to three paths with the highest percentage used. Optionally set DISK_PATHS to exact comma-separated paths as seen by that service, such as /movies,/downloads. Shared volumes may appear under multiple paths. Do not add their capacities together. For other servers, add a separate collector for host filesystem metrics.
+### Service health
+
+The Services column lists containers with their Docker state and healthcheck result. A filled dot is healthy. A hollow dot is running with no healthcheck defined. A half dot is starting, paused or created. An inverted row with a cross is unhealthy, restarting, stopped or missing.
+
+Compose starts a [docker-socket-proxy](https://github.com/Tecnativa/docker-socket-proxy) that allows only container reads, so the dashboard never mounts the Docker socket itself. It is reachable only on the Compose network. List the containers you care about in SERVICES using their container names, optionally with a label, e.g. `plex=Plex,radarr=Radarr`. A listed name that is not found shows as Missing. Leave SERVICES blank to show every container, problems first.
+
+For containers on other machines, run the same proxy there with `CONTAINERS=1`, publish port 2375 on that host's private address only, and add it to DOCKER_HOSTS, e.g. `http://docker-proxy:2375,http://hl-pirate.internal:2375`. Firewall that port to the dashboard host. Container reads expose container configuration, including environment variables, to anything that can reach the proxy.
+
+Many images, including the linuxserver.io Radarr and Sonarr images, define no healthcheck and so show only Running. Add one in that service's compose file to get a real health result, for example:
+
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:7878/ping"]
+      interval: 1m
+      timeout: 5s
+      retries: 3
+
+Use port 8989 for Sonarr, 9696 for Prowlarr and `http://localhost:32400/identity` for Plex.
+
+### Markets
+
+MARKETS lists up to five [Yahoo Finance](https://finance.yahoo.com/) symbols with optional labels. The default shows the Dow (`^DJI`), Nasdaq Composite (`^IXIC`), S&P 500 (`^GSPC`), Capital One (`COF`) and Alphabet (`GOOGL`). Each tile shows the last price, the change from the previous close, and an intraday line against a dashed previous-close baseline. A falling tile has its change inverted for contrast in grayscale. Quotes are delayed and come from an unofficial endpoint that may change or rate-limit without notice. Leave MARKETS blank to hide the strip.
+
+### Optional weather
+
+In live mode, set `WEATHER_LAT` and `WEATHER_LON` to decimal coordinates (negative longitude west of Greenwich). Use a nearby town center for approximate location. Set `TZ` to the matching time zone, such as `America/Chicago`. Temperatures default to Fahrenheit. Set `WEATHER_UNIT=C` for Celsius. Apply with `docker compose up -d --build`.
+
+The server sends the coordinates to [Open-Meteo](https://open-meteo.com/) for current conditions, today's high and low, and the highest hourly precipitation probability today. Leave both coordinates blank to disable requests. Weather failures leave the other sections available.
 
 ## 3. Put it on e-paper
 
@@ -44,5 +71,5 @@ The storage row queries /api/v3/diskspace on one service. It shows up to three p
 - **Blank widget** — Test the URL from the Tesserae host. Use the LAN address, check VLAN rules, and ensure embedding is allowed. The Go page needs no JavaScript. A proxy can block framing.
 - **401 or 403** — Check the key and base URL. For a redirect, enter the final service URL directly. For connection failures check DNS, port and TLS trust from the container.
 - **Stale data** — The timestamp is the collection time. The server fetches on request, reusing each result for one minute. A browser reloads every ten minutes. The panel follows its own Tesserae schedule. A disconnected e-paper screen may keep its last frame.
-- **Changing the design** — Edit dashboard.html and run `docker compose up -d --build`. Add a new collector alongside plex() or history() in main.go. Use main_test.go to simulate its response before connecting hardware.
+- **Changing the design** — Edit dashboard.html and run `docker compose up -d --build`. Add a new collector alongside plexMovies() in main.go, markets() in market.go or services() in docker.go, and start it from collect(). Use main_test.go to simulate its response before connecting hardware.
 - **Stop** — Run `docker compose down` in the project directory. Your .env stays on disk.

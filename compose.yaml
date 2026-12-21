@@ -11,9 +11,27 @@ services:
       PLEX_URL: ${PLEX_URL:-}
       PLEX_TOKEN: ${PLEX_TOKEN:-}
       PLEX_SECTION: ${PLEX_SECTION:-}
+      PLEX_TV_SECTION: ${PLEX_TV_SECTION:-}
       RADARR_URL: ${RADARR_URL:-}
       RADARR_KEY: ${RADARR_KEY:-}
       SONARR_URL: ${SONARR_URL:-}
       SONARR_KEY: ${SONARR_KEY:-}
       DISK_SOURCE: ${DISK_SOURCE:-}
       DISK_PATHS: ${DISK_PATHS:-}
+      DOCKER_HOSTS: ${DOCKER_HOSTS-http://docker-proxy:2375}
+      SERVICES: ${SERVICES:-}
+      MARKETS: ${MARKETS-^DJI=Dow,^IXIC=Nasdaq,^GSPC=S&P 500,COF,GOOGL}
+      WEATHER_LAT: ${WEATHER_LAT:-}
+      WEATHER_LON: ${WEATHER_LON:-}
+      WEATHER_UNIT: ${WEATHER_UNIT:-F}
+
+  # Read-only view of this host's containers for the Services column. Only
+  # container listing is allowed and the proxy is not published to the LAN.
+  docker-proxy:
+    image: tecnativa/docker-socket-proxy:v0.4.2
+    restart: unless-stopped
+    environment:
+      CONTAINERS: 1
+      POST: 0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro

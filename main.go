@@ -37,10 +37,17 @@ type Disk struct {
 	Used               int
 }
 type Board struct {
+	Weekday, Today          string
+	Weather                 *Weather
 	Stamp, Storage, Warning string
 	Demo                    bool
 	Disks                   []Disk
 	Columns                 []Column
+	Markets                 []Quote
+	MarketTime              string
+	Services                []Service
+	MoreServices            int
+	ServiceNote             string
 }
 
 func get(service, path string, target any) error {
@@ -87,93 +94,101 @@ func date(t time.Time) string {
 	return t.Local().Format("Jan 2 · 3:04 PM")
 }
 
-func plex() ([]Item, error) {
-	id := env("PLEX_SECTION")
-	if id == "" {
-		var libs struct {
-			MediaContainer struct{ Directory []struct{ Key, Type string } }
+// Rows is how many entries fit in each Plex column.
+const Rows = 6
+
+// plexSections finds the first movie and TV library unless PLEX_SECTION or
+// PLEX_TV_SECTION name one.
+func plexSections() (movies, shows string, err error) {
+	movies, shows = env("PLEX_SECTION"), env("PLEX_TV_SECTION")
+	if movies != "" && shows != "" {
+		return movies, shows, nil
+	}
+	var libs struct {
+		MediaContainer struct{ Directory []struct{ Key, Type string } }
+	}
+	if err := get("PLEX", "/library/sections", &libs); err != nil {
+		return "", "", err
+	}
+	for _, s := range libs.MediaContainer.Directory {
+		if s.Type == "movie" && movies == "" {
+			movies = s.Key
 		}
-		if err := get("PLEX", "/library/sections", &libs); err != nil {
-			return nil, err
-		}
-		for _, s := range libs.MediaContainer.Directory {
-			if s.Type == "movie" {
-				id = s.Key
-				break
-			}
-		}
-		if id == "" {
-			return nil, errors.New("No movie library found")
+		if s.Type == "show" && shows == "" {
+			shows = s.Key
 		}
 	}
+	return movies, shows, nil
+}
+
+type plexItem struct {
+	Title, GrandparentTitle  string
+	Year, ParentIndex, Index int
+	AddedAt                  int64
+}
+
+func plexRecent(section string, kind, size int) ([]plexItem, error) {
 	var data struct {
-		MediaContainer struct {
-			Metadata []struct {
-				Title   string
-				Year    int
-				AddedAt int64
-			}
-		}
+		MediaContainer struct{ Metadata []plexItem }
 	}
-	path := "/library/sections/" + url.PathEscape(id) + "/all?sort=addedAt%3Adesc&X-Plex-Container-Start=0&X-Plex-Container-Size=5"
+	path := fmt.Sprintf("/library/sections/%s/all?type=%d&sort=addedAt%%3Adesc&X-Plex-Container-Start=0&X-Plex-Container-Size=%d", url.PathEscape(section), kind, size)
 	if err := get("PLEX", path, &data); err != nil {
 		return nil, err
 	}
+	return data.MediaContainer.Metadata, nil
+}
+
+func plexMovies(section string) ([]Item, error) {
+	if section == "" {
+		return nil, errors.New("No movie library found")
+	}
+	list, err := plexRecent(section, 1, Rows)
 	var items []Item
-	for _, m := range data.MediaContainer.Metadata {
+	for _, m := range list {
 		year := ""
 		if m.Year > 0 {
 			year = strconv.Itoa(m.Year)
 		}
 		items = append(items, Item{m.Title, year, date(time.Unix(m.AddedAt, 0))})
-		if len(items) == 5 {
-			break
-		}
 	}
-	return items, nil
+	return items[:min(Rows, len(items))], err
 }
 
-func history(service string) ([]Item, error) {
-	var data struct {
-		Records []struct {
-			EventType     json.RawMessage
-			Date          time.Time
-			Movie, Series struct{ Title string }
-			Episode       *struct{ SeasonNumber, EpisodeNumber int }
-			Quality       struct{ Quality struct{ Name string } }
-			SourceTitle   string
-		}
+// plexShows lists recently added episodes grouped by show, so a season pack
+// takes one row instead of the whole column.
+func plexShows(section string) ([]Item, error) {
+	if section == "" {
+		return nil, errors.New("No TV library found")
 	}
-	path := "/api/v3/history?page=1&pageSize=20&sortKey=date&sortDirection=descending&eventType=3"
-	if service == "SONARR" {
-		path += "&includeSeries=true&includeEpisode=true"
-	} else {
-		path += "&includeMovie=true"
-	}
-	if err := get(service, path, &data); err != nil {
-		return nil, err
-	}
+	list, err := plexRecent(section, 4, 60)
 	var items []Item
-	for _, r := range data.Records {
-		if string(r.EventType) != "3" && !strings.EqualFold(string(r.EventType), `"downloadFolderImported"`) {
+	var latest []string // newest episode label per row
+	var count []int
+	index := map[string]int{}
+	for _, e := range list {
+		show := e.GrandparentTitle
+		if show == "" {
+			show = e.Title
+		}
+		if i, seen := index[show]; seen {
+			count[i]++
 			continue
 		}
-		title, detail := r.Movie.Title, r.Quality.Quality.Name
-		if service == "SONARR" {
-			title = r.Series.Title
-			if e := r.Episode; e != nil {
-				detail = fmt.Sprintf("S%02dE%02d", e.SeasonNumber, e.EpisodeNumber)
-			}
+		if len(items) == Rows {
+			continue
 		}
-		if title == "" {
-			title = r.SourceTitle
-		}
-		items = append(items, Item{title, detail, date(r.Date)})
-		if len(items) == 5 {
-			break
+		index[show] = len(items)
+		latest = append(latest, fmt.Sprintf("S%02dE%02d", e.ParentIndex, e.Index))
+		count = append(count, 1)
+		items = append(items, Item{show, "", date(time.Unix(e.AddedAt, 0))})
+	}
+	for i := range items {
+		items[i].Detail = latest[i]
+		if count[i] > 1 {
+			items[i].Detail += fmt.Sprintf(" + %d more", count[i]-1)
 		}
 	}
-	return items, nil
+	return items, err
 }
 
 func size(n int64) string {
@@ -221,10 +236,10 @@ func storage() ([]Disk, string, string) {
 }
 
 func collect() Board {
-	b := Board{Stamp: time.Now().Format("Mon, Jan 2  ·  3:04 PM MST"), Columns: []Column{
-		{Name: "Plex", Caption: "Recently added movies"},
-		{Name: "Radarr", Caption: "Movie imports"},
-		{Name: "Sonarr", Caption: "Episode imports"},
+	now := time.Now()
+	b := Board{Weekday: now.Format("Monday"), Today: now.Format("January 2"), Stamp: now.Format("3:04 PM MST"), Columns: []Column{
+		{Name: "Movies", Caption: "Recently added to Plex"},
+		{Name: "TV", Caption: "New episodes on Plex"},
 	}}
 	if env("MODE") != "live" {
 		b.Demo = true
@@ -232,22 +247,34 @@ func collect() Board {
 		return b
 	}
 	var wg sync.WaitGroup
-	for i, load := range []func() ([]Item, error){plex, func() ([]Item, error) { return history("RADARR") }, func() ([]Item, error) { return history("SONARR") }} {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			c := &b.Columns[i]
-			result, err := load()
-			if err != nil {
+	run := func(f func()) { wg.Add(1); go func() { defer wg.Done(); f() }() }
+	run(func() { b.Weather = weather() })
+	run(func() { b.Markets, b.MarketTime = markets() })
+	run(func() { b.Services, b.MoreServices, b.ServiceNote = services() })
+	run(func() { b.Disks, b.Storage, b.Warning = storage() })
+	run(func() {
+		movies, shows, err := plexSections()
+		fill := func(c *Column, items []Item, err error) {
+			switch {
+			case err != nil && len(items) == 0:
 				c.Message = err.Error()
-			} else if len(result) == 0 {
-				c.Message = "No recent items"
-			} else {
-				c.Items = result
+			case len(items) == 0:
+				c.Message = "Nothing added recently"
+			default:
+				c.Items = items
 			}
-		}()
-	}
-	b.Disks, b.Storage, b.Warning = storage()
+		}
+		if err != nil {
+			fill(&b.Columns[0], nil, err)
+			fill(&b.Columns[1], nil, err)
+			return
+		}
+		var inner sync.WaitGroup
+		inner.Add(2)
+		go func() { defer inner.Done(); items, err := plexMovies(movies); fill(&b.Columns[0], items, err) }()
+		go func() { defer inner.Done(); items, err := plexShows(shows); fill(&b.Columns[1], items, err) }()
+		inner.Wait()
+	})
 	wg.Wait()
 	return b
 }

@@ -4,74 +4,192 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="600">
-<title>Homelab · Storage and media</title>
+<title>Homelab · Media, markets and services</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#eee;color:#111;font:1.7em Arial,Helvetica,sans-serif}
-main{width:min(100vw,133.3333vh);aspect-ratio:4/3;background:white;margin:auto;container-type:inline-size}
-article{padding:3cqw 3.4cqw;font-size:1.7cqw}
-header,.line,.band{display:flex;align-items:center;justify-content:space-between;gap:1cqw}
-header{border-bottom:.32cqw solid #111;padding-bottom:1.5cqw}
+main{width:min(100vw,133.3333vh);aspect-ratio:4/3;background:white;margin:auto;container-type:inline-size;display:flex;flex-direction:column;overflow:hidden}
+article{flex:1;min-height:0;padding:0 2.6cqw;display:flex;flex-direction:column}
 h1,h2,p{margin:0}
-h1{display:flex;align-items:center;gap:1.1cqw;font-size:4cqw;letter-spacing:-.18cqw}
-svg{width:3.7cqw;height:3.7cqw}
-time{font-size:1.77cqw;font-weight:600;letter-spacing:-.04cqw;white-space:pre}
-b{padding:.38cqw .75cqw;background:#111;color:white;font-size:1.18cqw;letter-spacing:.1cqw;margin-right:1.2cqw}
-.band{text-transform:uppercase;letter-spacing:.16cqw;font-size:1.29cqw;font-weight:bold;padding:1.6cqw 0 1.25cqw}
-.band span{color:#444;letter-spacing:.08cqw}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3cqw}
-.volumes{height:11.4cqw}
-.volume{min-width:0}
-.line strong,.entry strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.line strong{font: bold 1.77cqw monospace}
-.line span{font-size:1.45cqw;flex-shrink:0;font-weight:bold}
-.track{height:1.1cqw;margin:.8cqw 0;border:.13cqw solid #111}
-.fill{background:#111;height:100%}
-.capacity{display:flex;align-items:baseline;gap:.58cqw;font-size:1.37cqw;color:#333}
-.capacity strong{font-size:2.3cqw;color:#111;letter-spacing:-.09cqw}
-.feeds{border-top:.23cqw solid #111;padding-top:1.75cqw}
-h2{font-size:2.9cqw;letter-spacing:-.1cqw}
-p{font-size:1.55cqw;color:#333;margin:.33cqw 0 1.3cqw}
-.entry{height:7.02cqw;border-top:.1cqw solid #999;padding:1.17cqw 0 0}
-.entry strong{display:block;font-size:1.98cqw;letter-spacing:-.055cqw}
-.meta{display:flex;justify-content:space-between;align-items:center;font-size:1.36cqw;color:#333;margin-top:.56cqw;gap:.4cqw;white-space:nowrap}
+.row{display:flex;align-items:center;justify-content:space-between}
+
+ 
+header{height:11.5cqw;flex-shrink:0}
+.day{font-size:1.75cqw}
+h1{font-size:4.9cqw;font-weight:500;letter-spacing:-.22cqw;line-height:1.05}
+time{font-size:1.3cqw;color:#333}
+b{padding:.25cqw .6cqw;background:#111;color:white;font-size:1.05cqw;margin-left:.8cqw;vertical-align:.1cqw}
+.weather{display:flex;align-items:center;gap:1.6cqw;border-left:.12cqw solid;padding-left:2.6cqw;height:8.6cqw}
+.weather svg{width:7.4cqw;height:7.4cqw}
+.temp{font-size:6.4cqw;letter-spacing:-.4cqw;line-height:1}
+.cond{font-size:1.95cqw;line-height:1.35}
+.cond small{display:block;font-size:1.5cqw;color:#333}
+.cond strong{color:#111}
+.weather a{color:#333;font-size:1cqw}
+
+ 
+.markets{flex-shrink:0;border-top:.23cqw solid #111;padding:1cqw 0 1.2cqw}
+.label{font-size:1.25cqw;font-weight:bold;letter-spacing:.12cqw;text-transform:uppercase}
+.label span{font-weight:normal;letter-spacing:0;text-transform:none;color:#333}
+.tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-top:.7cqw}
+.tile{min-width:0;padding:0 1.6cqw;border-left:.1cqw solid #999}
+.tile:first-child{padding-left:0;border-left:0}
+.tile .name{font-size:1.45cqw;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price{font-size:2.75cqw;letter-spacing:-.1cqw;font-variant-numeric:tabular-nums;margin:.15cqw 0 .1cqw;white-space:nowrap}
+.move{font-size:1.35cqw;font-weight:bold;white-space:nowrap;font-variant-numeric:tabular-nums}
+.move i{font-style:normal;display:inline-block;width:1.4cqw}
+.down{display:inline-block;background:#111;color:white;padding:0 .4cqw;margin-left:-.4cqw;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.tile svg{display:block;width:100%;height:3.6cqw;margin-top:.6cqw;overflow:visible}
+.tile .err{font-size:1.4cqw;color:#333;margin-top:.5cqw}
+
+ 
+.body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1.08fr;gap:2.6cqw;border-top:.23cqw solid #111;padding-top:1.2cqw}
+.body section{min-width:0;display:flex;flex-direction:column}
+h2{font-size:2.45cqw;letter-spacing:-.08cqw;display:flex;align-items:baseline;justify-content:space-between;gap:1cqw}
+h2 small{font-size:1.25cqw;letter-spacing:0;font-weight:normal;color:#333;white-space:nowrap}
+.list{flex:1;display:grid;grid-template-rows:repeat(var(--rows),1fr);margin-top:.7cqw}
+.entry{border-top:.1cqw solid #999;padding-top:.85cqw;min-height:0}
+.entry strong{display:block;font-size:1.9cqw;letter-spacing:-.05cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:flex;justify-content:space-between;font-size:1.3cqw;color:#333;margin-top:.45cqw;gap:.6cqw;white-space:nowrap}
 .meta span:first-child{font-weight:bold;overflow:hidden;text-overflow:ellipsis}
-.warn{font-weight:bold;border-left:.45cqw solid #111;padding-left:.85cqw;align-self:start}
+.svc{display:flex;align-items:center;gap:1cqw;border-top:.1cqw solid #999;padding:0 .6cqw;min-height:0}
+.svc .dot{flex-shrink:0;width:1.45cqw;height:1.45cqw;border:.22cqw solid #111;border-radius:50%}
+.svc.ok .dot{background:#111}
+.svc.warn .dot{background:linear-gradient(90deg,#111 50%,white 50%)}
+.svc.bad{background:#111;color:white;border-top-color:#111;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.svc.bad .dot{border-color:white;border-radius:0;background:white;clip-path:polygon(20% 0,50% 30%,80% 0,100% 20%,70% 50%,100% 80%,80% 100%,50% 70%,20% 100%,0 80%,30% 50%,0 20%)}
+.svc strong{flex:1;min-width:0;font-size:1.7cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc span{font-size:1.25cqw;text-align:right;white-space:nowrap;line-height:1.2}
+.svc span em{display:block;font-style:normal;font-weight:bold;font-size:1.3cqw}
+.more{font-size:1.3cqw;color:#333;border-top:.1cqw solid #999;padding:.6cqw .6cqw 0}
+.warn-msg{font-weight:bold;font-size:1.5cqw;border-left:.45cqw solid #111;padding-left:.85cqw;margin-top:1cqw}
+
+ 
+footer{flex-shrink:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#111;color:white;height:8.6cqw;margin-top:1.3cqw;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.volume{min-width:0;padding:1.3cqw 2.6cqw;border-right:.1cqw solid white;font-size:1.5cqw}
+.volume .row{gap:1cqw}
+.volume strong{font:bold 1.6cqw monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.volume .row span{font-size:1.3cqw;flex-shrink:0;font-weight:bold}
+.track{height:1cqw;margin:.7cqw 0;border:.13cqw solid white}
+.fill{background:white;height:100%}
+.capacity{font-size:1.25cqw}
+.capacity em{font-style:normal;font-weight:bold;font-size:1.55cqw}
 </style>
 </head>
 <body>
 <main><article>
-<header><h1><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true">
-<rect x="3" y="5" width="42" height="16" rx="3"/><rect x="3" y="27" width="42" height="16" rx="3"/>
-<path d="M10 13h5m4 0h4M10 35h5m4 0h4M34 13h4m-4 22h4"/></svg>Homelab</h1>
-<div><b>SAMPLE DATA</b><time>Sun, Dec 20  ·  3:50 PM CST</time></div></header>
-<div class="band">Storage<span>Via Radarr · Most used first</span></div>
-<div class="grid volumes">
+<header class="row">
+<div><div class="day">Monday</div><h1>December 21</h1><time>Updated 12:06 PM CST</time><b>SAMPLE DATA</b></div>
 
-<div class="volume">
-<div class="line"><strong>/movies</strong><span>80% used</span></div>
-<div class="track"><div class="fill" style="width:80%"></div></div>
-<div class="capacity"><strong>3.2 TiB</strong> free of 16.0 TiB</div>
-</div><div class="volume">
-<div class="line"><strong>/tv</strong><span>60% used</span></div>
-<div class="track"><div class="fill" style="width:60%"></div></div>
-<div class="capacity"><strong>4.8 TiB</strong> free of 12.0 TiB</div>
-</div><div class="volume">
-<div class="line"><strong>/downloads</strong><span>33% used</span></div>
-<div class="track"><div class="fill" style="width:33%"></div></div>
-<div class="capacity"><strong>685 GiB</strong> free of 1.0 TiB</div>
-</div></div>
-<div class="grid feeds">
-<section><h2>Plex</h2><p>Recently added movies</p>
+<section class="weather">
+<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 
-<div class="entry"><strong>Dune: Part Two</strong><div class="meta"><span>2024</span><span>Dec 20 · 3:32 PM</span></div></div><div class="entry"><strong>The Wild Robot</strong><div class="meta"><span>2024</span><span>Dec 20 · 2:48 PM</span></div></div><div class="entry"><strong>The Martian</strong><div class="meta"><span>2015</span><span>Dec 20 · 12:55 PM</span></div></div><div class="entry"><strong>Arrival</strong><div class="meta"><span>2016</span><span>Dec 20 · 7:05 AM</span></div></div><div class="entry"><strong>Ford v Ferrari</strong><div class="meta"><span>2019</span><span>Dec 19 · 4:00 PM</span></div></div>
-</section><section><h2>Radarr</h2><p>Movie imports</p>
 
-<div class="entry"><strong>The Wild Robot</strong><div class="meta"><span>WEB 1080p</span><span>Dec 20 · 2:45 PM</span></div></div><div class="entry"><strong>Dune: Part Two</strong><div class="meta"><span>BluRay 2160p</span><span>Dec 20 · 2:43 PM</span></div></div><div class="entry"><strong>The Martian</strong><div class="meta"><span>BluRay 1080p</span><span>Dec 20 · 12:48 PM</span></div></div><div class="entry"><strong>Arrival</strong><div class="meta"><span>WEB 2160p</span><span>Dec 20 · 6:58 AM</span></div></div><div class="entry"><strong>Ford v Ferrari</strong><div class="meta"><span>WEB 1080p</span><span>Dec 19 · 3:53 PM</span></div></div>
-</section><section><h2>Sonarr</h2><p>Episode imports</p>
+<g transform="translate(-3 -3) scale(.76)">
+<circle cx="50" cy="50" r="25"/><path d="M50 5v9m0 72v9M5 50h9m72 0h9M18 18l7 7m50 50 7 7M18 82l7-7m50-50 7-7"/></g>
 
-<div class="entry"><strong>Severance</strong><div class="meta"><span>S02E04</span><span>Dec 20 · 3:18 PM</span></div></div><div class="entry"><strong>Silo</strong><div class="meta"><span>S02E03</span><span>Dec 20 · 2:34 PM</span></div></div><div class="entry"><strong>The Bear</strong><div class="meta"><span>S03E01</span><span>Dec 20 · 12:41 PM</span></div></div><div class="entry"><strong>Andor</strong><div class="meta"><span>S01E08</span><span>Dec 20 · 6:51 AM</span></div></div><div class="entry"><strong>Slow Horses</strong><div class="meta"><span>S04E02</span><span>Dec 19 · 3:46 PM</span></div></div>
+
+<g transform="translate(15 24) scale(.85)">
+<path fill="white" d="M24 66a18 18 0 0 1-1-36 26 26 0 0 1 50 2 17 17 0 1 1 3 34Z"/></g>
+
+
+</svg>
+<span class="temp">68°F</span>
+<div class="cond">Partly cloudy
+<small>High <strong>74°</strong> · Low <strong>52°</strong> · Precip. <strong>20%</strong></small>
+<a href="https://open-meteo.com/">Weather data by Open-Meteo</a></div>
+</section>
+
+</header>
+
+
+<section class="markets">
+<div class="label">Markets <span>· As of Mon 4:00 PM, delayed</span></div>
+<div class="tiles" style="--n:5">
+<div class="tile">
+<div class="name">Dow</div>
+
+<div class="price">49,771.59</div>
+<div class="move"><i>▲</i>&#43;196.96 (0.40%)</div>
+<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+<line x1="0" x2="100" y1="28" y2="28" stroke="#777" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+<polyline points="0.0,28.0 1.3,25.9 2.6,23.9 3.8,21.9 5.1,20.1 6.4,18.4 7.7,16.8 9.0,15.4 10.3,14.2 11.5,13.1 12.8,12.2 14.1,11.5 15.4,11.0 16.7,10.7 17.9,10.5 19.2,10.6 20.5,10.7 21.8,11.1 23.1,11.5 24.4,12.1 25.6,12.7 26.9,13.5 28.2,14.3 29.5,15.2 30.8,16.1 32.1,17.0 33.3,17.9 34.6,18.7 35.9,19.6 37.2,20.3 38.5,21.0 39.7,21.6 41.0,22.1 42.3,22.6 43.6,22.9 44.9,23.1 46.2,23.1 47.4,23.1 48.7,22.9 50.0,22.6 51.3,22.2 52.6,21.7 53.8,21.1 55.1,20.5 56.4,19.7 57.7,18.9 59.0,18.0 60.3,17.0 61.5,16.1 62.8,15.1 64.1,14.1 65.4,13.1 66.7,12.1 67.9,11.2 69.2,10.3 70.5,9.4 71.8,8.6 73.1,7.8 74.4,7.1 75.6,6.4 76.9,5.9 78.2,5.3 79.5,4.9 80.8,4.5 82.1,4.2 83.3,3.9 84.6,3.7 85.9,3.5 87.2,3.3 88.5,3.2 89.7,3.1 91.0,3.0 92.3,2.9 93.6,2.8 94.9,2.7 96.2,2.6 97.4,2.4 98.7,2.2 100.0,2.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>
+</div><div class="tile">
+<div class="name">Nasdaq</div>
+
+<div class="price">23,452.18</div>
+<div class="move down"><i>▼</i>-61.40 (0.26%)</div>
+<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+<line x1="0" x2="100" y1="11" y2="11" stroke="#777" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+<polyline points="0.0,2.4 1.3,2.1 2.6,2.0 3.8,2.0 5.1,2.2 6.4,2.5 7.7,2.9 9.0,3.4 10.3,4.1 11.5,4.8 12.8,5.7 14.1,6.6 15.4,7.6 16.7,8.7 17.9,9.8 19.2,10.9 20.5,12.1 21.8,13.2 23.1,14.4 24.4,15.5 25.6,16.6 26.9,17.6 28.2,18.6 29.5,19.5 30.8,20.4 32.1,21.1 33.3,21.8 34.6,22.4 35.9,22.9 37.2,23.3 38.5,23.6 39.7,23.8 41.0,24.0 42.3,24.0 43.6,24.0 44.9,23.9 46.2,23.8 47.4,23.6 48.7,23.4 50.0,23.1 51.3,22.8 52.6,22.5 53.8,22.1 55.1,21.8 56.4,21.5 57.7,21.2 59.0,20.9 60.3,20.7 61.5,20.5 62.8,20.3 64.1,20.2 65.4,20.1 66.7,20.1 67.9,20.1 69.2,20.2 70.5,20.3 71.8,20.5 73.1,20.8 74.4,21.0 75.6,21.4 76.9,21.7 78.2,22.1 79.5,22.5 80.8,22.9 82.1,23.4 83.3,23.8 84.6,24.2 85.9,24.7 87.2,25.1 88.5,25.5 89.7,25.9 91.0,26.3 92.3,26.6 93.6,26.9 94.9,27.2 96.2,27.4 97.4,27.7 98.7,27.8 100.0,28.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>
+</div><div class="tile">
+<div class="name">S&amp;P 500</div>
+
+<div class="price">6,812.40</div>
+<div class="move"><i>▲</i>&#43;18.75 (0.28%)</div>
+<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+<line x1="0" x2="100" y1="24.5" y2="24.5" stroke="#777" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+<polyline points="0.0,12.2 1.3,12.8 2.6,13.5 3.8,14.4 5.1,15.3 6.4,16.3 7.7,17.4 9.0,18.5 10.3,19.6 11.5,20.7 12.8,21.8 14.1,22.8 15.4,23.8 16.7,24.7 17.9,25.6 19.2,26.3 20.5,26.9 21.8,27.4 23.1,27.7 24.4,27.9 25.6,28.0 26.9,27.9 28.2,27.7 29.5,27.4 30.8,26.9 32.1,26.4 33.3,25.7 34.6,24.9 35.9,24.0 37.2,23.0 38.5,22.0 39.7,20.9 41.0,19.7 42.3,18.6 43.6,17.4 44.9,16.2 46.2,15.1 47.4,13.9 48.7,12.9 50.0,11.8 51.3,10.8 52.6,9.9 53.8,9.1 55.1,8.3 56.4,7.6 57.7,7.0 59.0,6.5 60.3,6.1 61.5,5.7 62.8,5.5 64.1,5.3 65.4,5.1 66.7,5.1 67.9,5.0 69.2,5.1 70.5,5.1 71.8,5.2 73.1,5.3 74.4,5.5 75.6,5.6 76.9,5.7 78.2,5.8 79.5,5.9 80.8,5.9 82.1,5.9 83.3,5.9 84.6,5.9 85.9,5.8 87.2,5.6 88.5,5.4 89.7,5.2 91.0,4.9 92.3,4.5 93.6,4.2 94.9,3.8 96.2,3.4 97.4,2.9 98.7,2.5 100.0,2.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>
+</div><div class="tile">
+<div class="name">COF</div>
+
+<div class="price">231.84</div>
+<div class="move"><i>▲</i>&#43;3.12 (1.36%)</div>
+<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+<line x1="0" x2="100" y1="21.6" y2="21.6" stroke="#777" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+<polyline points="0.0,19.9 1.3,21.0 2.6,22.1 3.8,23.1 5.1,24.1 6.4,25.0 7.7,25.8 9.0,26.5 10.3,27.0 11.5,27.5 12.8,27.8 14.1,28.0 15.4,28.0 16.7,27.9 17.9,27.7 19.2,27.3 20.5,26.8 21.8,26.2 23.1,25.5 24.4,24.7 25.6,23.8 26.9,22.8 28.2,21.8 29.5,20.7 30.8,19.6 32.1,18.4 33.3,17.3 34.6,16.1 35.9,15.0 37.2,13.8 38.5,12.8 39.7,11.8 41.0,10.8 42.3,9.9 43.6,9.1 44.9,8.4 46.2,7.7 47.4,7.1 48.7,6.7 50.0,6.3 51.3,6.0 52.6,5.8 53.8,5.6 55.1,5.5 56.4,5.5 57.7,5.6 59.0,5.7 60.3,5.9 61.5,6.0 62.8,6.2 64.1,6.5 65.4,6.7 66.7,6.9 67.9,7.1 69.2,7.3 70.5,7.5 71.8,7.6 73.1,7.8 74.4,7.8 75.6,7.8 76.9,7.8 78.2,7.7 79.5,7.6 80.8,7.5 82.1,7.2 83.3,7.0 84.6,6.7 85.9,6.4 87.2,6.0 88.5,5.6 89.7,5.2 91.0,4.8 92.3,4.4 93.6,3.9 94.9,3.5 96.2,3.1 97.4,2.7 98.7,2.3 100.0,2.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>
+</div><div class="tile">
+<div class="name">GOOGL</div>
+
+<div class="price">312.07</div>
+<div class="move down"><i>▼</i>-2.66 (0.85%)</div>
+<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+<line x1="0" x2="100" y1="2" y2="2" stroke="#777" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+<polyline points="0.0,13.8 1.3,15.1 2.6,16.1 3.8,17.0 5.1,17.7 6.4,18.1 7.7,18.4 9.0,18.5 10.3,18.4 11.5,18.1 12.8,17.6 14.1,17.0 15.4,16.3 16.7,15.5 17.9,14.6 19.2,13.6 20.5,12.6 21.8,11.5 23.1,10.5 24.4,9.4 25.6,8.4 26.9,7.4 28.2,6.5 29.5,5.7 30.8,5.0 32.1,4.3 33.3,3.8 34.6,3.5 35.9,3.2 37.2,3.1 38.5,3.1 39.7,3.3 41.0,3.6 42.3,4.0 43.6,4.6 44.9,5.2 46.2,6.0 47.4,6.8 48.7,7.8 50.0,8.8 51.3,9.8 52.6,10.9 53.8,12.1 55.1,13.2 56.4,14.3 57.7,15.5 59.0,16.6 60.3,17.7 61.5,18.7 62.8,19.7 64.1,20.6 65.4,21.4 66.7,22.2 67.9,22.9 69.2,23.5 70.5,24.0 71.8,24.5 73.1,24.8 74.4,25.2 75.6,25.4 76.9,25.6 78.2,25.7 79.5,25.8 80.8,25.9 82.1,25.9 83.3,25.9 84.6,26.0 85.9,26.0 87.2,26.0 88.5,26.0 89.7,26.1 91.0,26.2 92.3,26.3 93.6,26.5 94.9,26.7 96.2,26.9 97.4,27.3 98.7,27.6 100.0,28.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>
+</div>
+</div>
+</section>
+
+
+<div class="body">
+<section><h2>Movies <small>Recently added to Plex</small></h2>
+
+<div class="list" style="--rows:6">
+<div class="entry"><strong>Dune: Part Two</strong><div class="meta"><span>2024</span><span>Dec 21 · 11:48 AM</span></div></div><div class="entry"><strong>The Wild Robot</strong><div class="meta"><span>2024</span><span>Dec 21 · 11:04 AM</span></div></div><div class="entry"><strong>The Martian</strong><div class="meta"><span>2015</span><span>Dec 21 · 9:11 AM</span></div></div><div class="entry"><strong>Arrival</strong><div class="meta"><span>2016</span><span>Dec 21 · 3:21 AM</span></div></div><div class="entry"><strong>Ford v Ferrari</strong><div class="meta"><span>2019</span><span>Dec 20 · 12:16 PM</span></div></div><div class="entry"><strong>Everything Everywhere All at Once</strong><div class="meta"><span>2022</span><span>Dec 19 · 11:46 AM</span></div></div>
+</div>
+</section><section><h2>TV <small>New episodes on Plex</small></h2>
+
+<div class="list" style="--rows:6">
+<div class="entry"><strong>Severance</strong><div class="meta"><span>S02E04</span><span>Dec 21 · 11:41 AM</span></div></div><div class="entry"><strong>Silo</strong><div class="meta"><span>S02E03 &#43; 2 more</span><span>Dec 21 · 10:57 AM</span></div></div><div class="entry"><strong>The Bear</strong><div class="meta"><span>S03E01</span><span>Dec 21 · 9:04 AM</span></div></div><div class="entry"><strong>Andor</strong><div class="meta"><span>S01E08 &#43; 11 more</span><span>Dec 21 · 3:14 AM</span></div></div><div class="entry"><strong>Slow Horses</strong><div class="meta"><span>S04E02</span><span>Dec 20 · 12:09 PM</span></div></div><div class="entry"><strong>Shōgun</strong><div class="meta"><span>S01E10</span><span>Dec 19 · 11:39 AM</span></div></div>
+</div>
+</section>
+<section><h2>Services <small>8 up · 2 down</small></h2>
+
+<div class="list" style="--rows:11">
+<div class="svc bad"><i class="dot"></i><strong>Sonarr</strong><span><em>Unhealthy</em>3 days</span></div><div class="svc ok"><i class="dot"></i><strong>Plex</strong><span><em>Healthy</em>2 weeks</span></div><div class="svc ok"><i class="dot"></i><strong>Radarr</strong><span><em>Healthy</em>3 days</span></div><div class="svc ok"><i class="dot"></i><strong>Prowlarr</strong><span><em>Healthy</em>3 days</span></div><div class="svc ok"><i class="dot"></i><strong>qBittorrent</strong><span><em>Healthy</em>3 days</span></div><div class="svc idle"><i class="dot"></i><strong>Overseerr</strong><span><em>Running</em>5 days</span></div><div class="svc ok"><i class="dot"></i><strong>Tautulli</strong><span><em>Healthy</em>2 weeks</span></div><div class="svc ok"><i class="dot"></i><strong>Home Assistant</strong><span><em>Healthy</em>6 hours</span></div><div class="svc ok"><i class="dot"></i><strong>Pi-hole</strong><span><em>Healthy</em>2 weeks</span></div><div class="svc bad"><i class="dot"></i><strong>Bazarr</strong><span><em>Stopped</em>exit 1 · 2 hours ago</span></div>
+
+</div>
 </section>
 </div>
-</article></main>
+</article>
+<footer aria-label="Storage Radarr">
+<div class="volume">
+<div class="row"><strong>/movies</strong><span>80% used</span></div>
+<div class="track"><div class="fill" style="width:80%"></div></div>
+<div class="capacity"><em>3.2 TiB</em> free of 16.0 TiB</div>
+</div><div class="volume">
+<div class="row"><strong>/tv</strong><span>60% used</span></div>
+<div class="track"><div class="fill" style="width:60%"></div></div>
+<div class="capacity"><em>4.8 TiB</em> free of 12.0 TiB</div>
+</div><div class="volume">
+<div class="row"><strong>/downloads</strong><span>33% used</span></div>
+<div class="track"><div class="fill" style="width:33%"></div></div>
+<div class="capacity"><em>685 GiB</em> free of 1.0 TiB</div>
+</div></footer>
+</main>
 </body></html>
