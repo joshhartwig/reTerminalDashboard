@@ -1,5 +1,9 @@
 # Homelab for the reTerminal E1003
 
+![Dashboard with weather, market tiles, recently added Plex movies and TV, Docker service health and storage usage](docs/dashboard.png)
+
+*Sample data at the panel's native 1872 × 1404 resolution.*
+
 Open **preview.html** on your computer for an offline sample. It contains fictional data and needs no credentials. The layout fits an 1872 × 1404 landscape page. Your server runs the Go program. Tesserae renders its HTML and the display fetches a frame on Wi-Fi. No Home Assistant, database or custom ESP32 build is required.
 
 ## 1. Test the page
@@ -9,7 +13,10 @@ With Go 1.23 or later, run the following from the extracted folder.
     go test ./...
     go run .
 
-Open http://127.0.0.1:8080/ and look for SAMPLE DATA. Stop with Control-C. You can edit dashboard.html, then restart Go to rebuild the embedded template. Regenerate the offline sample with `go run . -preview > preview.html`.
+Open http://127.0.0.1:8080/ and look for SAMPLE DATA. Stop with Control-C. You can edit dashboard.html, then restart Go to rebuild the embedded template. Regenerate the offline sample with `go run . -preview > preview.html`. To refresh the screenshot above on macOS with Chrome:
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+      --window-size=1872,1404 --screenshot="$PWD/docs/dashboard.png" "file://$PWD/preview.html"
 
 Alternatively, use Docker Compose v2 on the machine where you want to host the dashboard.
 
