@@ -47,11 +47,11 @@ b{padding:.25cqw .6cqw;background:#111;color:white;font-size:1.05cqw;margin-left
 .body section{min-width:0;display:flex;flex-direction:column}
 h2{font-size:2.45cqw;letter-spacing:-.08cqw;display:flex;align-items:baseline;justify-content:space-between;gap:1cqw}
 h2 small{font-size:1.25cqw;letter-spacing:0;font-weight:normal;color:#333;white-space:nowrap}
-.list{flex:1;display:grid;grid-template-rows:repeat(var(--rows),1fr);margin-top:.7cqw}
-.entry{border-top:.1cqw solid #999;padding-top:.85cqw;min-height:0}
+.list{flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(var(--rows),1fr);margin-top:.7cqw}
+.entry{border-top:.1cqw solid #999;padding-top:.85cqw;min-height:0;min-width:0}
 .entry strong{display:block;font-size:1.9cqw;letter-spacing:-.05cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta{display:flex;justify-content:space-between;font-size:1.3cqw;color:#333;margin-top:.45cqw;gap:.6cqw;white-space:nowrap}
-.meta span:first-child{font-weight:bold;overflow:hidden;text-overflow:ellipsis}
+.meta span:first-child{font-weight:bold;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .svc{display:flex;align-items:center;gap:1cqw;border-top:.1cqw solid #999;padding:0 .6cqw;min-height:0}
 .svc .dot{flex-shrink:0;width:1.45cqw;height:1.45cqw;border:.22cqw solid #111;border-radius:50%}
 .svc.ok .dot{background:#111}
@@ -79,7 +79,7 @@ footer{flex-shrink:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
 <body>
 <main><article>
 <header class="row">
-<div><div class="day">Monday</div><h1>December 21</h1><time>Updated 12:21 PM CST</time><b>SAMPLE DATA</b></div>
+<div><div class="day">Thursday</div><h1>December 31</h1><time>Updated 7:20 PM UTC</time><b>SAMPLE DATA</b></div>
 
 <section class="weather">
 <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -104,7 +104,7 @@ footer{flex-shrink:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
 
 
 <section class="markets">
-<div class="label">Markets <span>· As of Mon 4:00 PM, delayed</span></div>
+<div class="label">Markets <span>· As of Thu 4:00 PM, delayed</span></div>
 <div class="tiles" style="--n:5">
 <div class="tile">
 <div class="name">Dow</div>
@@ -160,12 +160,12 @@ footer{flex-shrink:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
 <section><h2>Movies <small>Recently added to Plex</small></h2>
 
 <div class="list" style="--rows:6">
-<div class="entry"><strong>Dune: Part Two</strong><div class="meta"><span>2024</span><span>Dec 21 · 12:03 PM</span></div></div><div class="entry"><strong>The Wild Robot</strong><div class="meta"><span>2024</span><span>Dec 21 · 11:19 AM</span></div></div><div class="entry"><strong>The Martian</strong><div class="meta"><span>2015</span><span>Dec 21 · 9:26 AM</span></div></div><div class="entry"><strong>Arrival</strong><div class="meta"><span>2016</span><span>Dec 21 · 3:36 AM</span></div></div><div class="entry"><strong>Ford v Ferrari</strong><div class="meta"><span>2019</span><span>Dec 20 · 12:31 PM</span></div></div><div class="entry"><strong>Everything Everywhere All at Once</strong><div class="meta"><span>2022</span><span>Dec 19 · 12:01 PM</span></div></div>
+<div class="entry"><strong>Dune: Part Two</strong><div class="meta"><span>2024</span><span>Dec 31 · 7:02 PM</span></div></div><div class="entry"><strong>The Wild Robot</strong><div class="meta"><span>2024</span><span>Dec 31 · 6:18 PM</span></div></div><div class="entry"><strong>The Martian</strong><div class="meta"><span>2015</span><span>Dec 31 · 4:25 PM</span></div></div><div class="entry"><strong>Arrival</strong><div class="meta"><span>2016</span><span>Dec 31 · 10:35 AM</span></div></div><div class="entry"><strong>Ford v Ferrari</strong><div class="meta"><span>2019</span><span>Dec 30 · 7:30 PM</span></div></div><div class="entry"><strong>Everything Everywhere All at Once</strong><div class="meta"><span>2022</span><span>Dec 29 · 7:00 PM</span></div></div>
 </div>
 </section><section><h2>TV <small>New episodes on Plex</small></h2>
 
 <div class="list" style="--rows:6">
-<div class="entry"><strong>Severance</strong><div class="meta"><span>S02E04</span><span>Dec 21 · 11:56 AM</span></div></div><div class="entry"><strong>Silo</strong><div class="meta"><span>S02E03 &#43; 2 more</span><span>Dec 21 · 11:12 AM</span></div></div><div class="entry"><strong>The Bear</strong><div class="meta"><span>S03E01</span><span>Dec 21 · 9:19 AM</span></div></div><div class="entry"><strong>Andor</strong><div class="meta"><span>S01E08 &#43; 11 more</span><span>Dec 21 · 3:29 AM</span></div></div><div class="entry"><strong>Slow Horses</strong><div class="meta"><span>S04E02</span><span>Dec 20 · 12:24 PM</span></div></div><div class="entry"><strong>Shōgun</strong><div class="meta"><span>S01E10</span><span>Dec 19 · 11:54 AM</span></div></div>
+<div class="entry"><strong>Severance</strong><div class="meta"><span>S02E04</span><span>Dec 31 · 6:55 PM</span></div></div><div class="entry"><strong>Silo</strong><div class="meta"><span>S02E03 &#43; 2 more</span><span>Dec 31 · 6:11 PM</span></div></div><div class="entry"><strong>The Bear</strong><div class="meta"><span>S03E01</span><span>Dec 31 · 4:18 PM</span></div></div><div class="entry"><strong>Andor</strong><div class="meta"><span>S01E08 &#43; 11 more</span><span>Dec 31 · 10:28 AM</span></div></div><div class="entry"><strong>Slow Horses</strong><div class="meta"><span>S04E02</span><span>Dec 30 · 7:23 PM</span></div></div><div class="entry"><strong>Shōgun</strong><div class="meta"><span>S01E10</span><span>Dec 29 · 6:53 PM</span></div></div>
 </div>
 </section>
 <section><h2>Services <small>8 up · 2 down</small></h2>

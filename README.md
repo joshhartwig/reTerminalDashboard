@@ -36,7 +36,7 @@ Edit .env on the server and change MODE to live. Replace the example hostnames a
 3. Services are read from Docker. See below.
 4. Markets work without credentials. See below.
 
-Run `docker compose up -d` after each configuration change. The dashboard uses GET requests only. Each source fails independently, with its message shown in place of its content. Long titles are truncated to one line.
+Run `docker compose up -d` after each configuration change. The dashboard uses GET requests only. Each source fails independently, with its message shown in place of its content. Long titles and episode details are truncated with an ellipsis to fit their column.
 
 ### Service health
 
@@ -78,5 +78,5 @@ The server sends the coordinates to [Open-Meteo](https://open-meteo.com/) for cu
 - **Blank widget** — Test the URL from the Tesserae host. Use the LAN address, check VLAN rules, and ensure embedding is allowed. The Go page needs no JavaScript. A proxy can block framing.
 - **401 or 403** — Check the key and base URL. For a redirect, enter the final service URL directly. For connection failures check DNS, port and TLS trust from the container.
 - **Stale data** — The timestamp is the collection time. The server fetches on request, reusing each result for one minute. A browser reloads every ten minutes. The panel follows its own Tesserae schedule. A disconnected e-paper screen may keep its last frame.
-- **Changing the design** — Edit dashboard.html and run `docker compose up -d --build`. Add a new collector alongside plexMovies() in main.go, markets() in market.go or services() in docker.go, and start it from collect(). Use main_test.go to simulate its response before connecting hardware.
+- **Changing the design** — Edit dashboard.html and run `docker compose up -d --build`. Keep `grid-template-columns:minmax(0,1fr)` on `.list` and `min-width:0` on entries; without them, long nowrap titles expand the column and overlap the next one. Add a new collector alongside plexMovies() in main.go, markets() in market.go or services() in docker.go, and start it from collect(). Use main_test.go to simulate its response before connecting hardware.
 - **Stop** — Run `docker compose down` in the project directory. Your .env stays on disk.

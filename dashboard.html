@@ -47,11 +47,11 @@ b{padding:.25cqw .6cqw;background:#111;color:white;font-size:1.05cqw;margin-left
 .body section{min-width:0;display:flex;flex-direction:column}
 h2{font-size:2.45cqw;letter-spacing:-.08cqw;display:flex;align-items:baseline;justify-content:space-between;gap:1cqw}
 h2 small{font-size:1.25cqw;letter-spacing:0;font-weight:normal;color:#333;white-space:nowrap}
-.list{flex:1;display:grid;grid-template-rows:repeat(var(--rows),1fr);margin-top:.7cqw}
-.entry{border-top:.1cqw solid #999;padding-top:.85cqw;min-height:0}
+.list{flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(var(--rows),1fr);margin-top:.7cqw}
+.entry{border-top:.1cqw solid #999;padding-top:.85cqw;min-height:0;min-width:0}
 .entry strong{display:block;font-size:1.9cqw;letter-spacing:-.05cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta{display:flex;justify-content:space-between;font-size:1.3cqw;color:#333;margin-top:.45cqw;gap:.6cqw;white-space:nowrap}
-.meta span:first-child{font-weight:bold;overflow:hidden;text-overflow:ellipsis}
+.meta span:first-child{font-weight:bold;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .svc{display:flex;align-items:center;gap:1cqw;border-top:.1cqw solid #999;padding:0 .6cqw;min-height:0}
 .svc .dot{flex-shrink:0;width:1.45cqw;height:1.45cqw;border:.22cqw solid #111;border-radius:50%}
 .svc.ok .dot{background:#111}
